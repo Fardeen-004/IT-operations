@@ -9,12 +9,13 @@ body {
     background: #f4f6f9;
     padding: 20px;
     color: #333;
+    transition: 0.3s;
 }
 
 .container {
     max-width: 1000px;
     margin: auto;
-    background: #fff;
+    background: white;
     padding: 25px;
     border-radius: 10px;
     box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -27,23 +28,30 @@ header {
     margin-bottom: 20px;
 }
 
-header h1 {
-    margin-bottom: 5px;
+header div:last-child {
+    display: flex;
+    gap: 10px;
+    align-items: center;
 }
 
 .release {
     background: #0d6efd;
-    color: #fff;
+    color: white;
     padding: 8px 15px;
-    border-radius: 6px;
+    border-radius: 5px;
     font-weight: bold;
+}
+
+#themeBtn {
+    width: auto;
+    padding: 8px 15px;
 }
 
 .status-banner {
     background: #fff3cd;
     color: #856404;
     padding: 15px;
-    border-radius: 6px;
+    border-radius: 5px;
     margin-bottom: 20px;
     font-weight: bold;
 }
@@ -80,22 +88,18 @@ header h1 {
 .service-header {
     display: flex;
     justify-content: space-between;
-    align-items: center;
     margin-bottom: 15px;
 }
 
+input,
 select,
 textarea,
 button {
     width: 100%;
     padding: 10px;
     margin-top: 5px;
-    border-radius: 5px;
     border: 1px solid #ccc;
-}
-
-textarea {
-    resize: vertical;
+    border-radius: 5px;
 }
 
 table {
@@ -116,10 +120,10 @@ th {
 }
 
 .badge {
-    padding: 6px 10px;
+    padding: 5px 10px;
     border-radius: 15px;
     color: white;
-    font-size: 0.85rem;
+    font-size: 12px;
 }
 
 .badge.operational {
@@ -148,7 +152,6 @@ button {
     color: white;
     border: none;
     cursor: pointer;
-    font-size: 16px;
 }
 
 button:hover {
@@ -158,27 +161,40 @@ button:hover {
 .error {
     color: red;
     font-size: 14px;
-    display: block;
-    margin-top: 5px;
 }
 
 #message {
-    margin-top: 15px;
-    font-weight: bold;
     color: green;
-}
-
-#empty-message {
     margin-top: 15px;
     font-weight: bold;
-    color: #666;
 }
 
-input:focus,
-select:focus,
-textarea:focus,
-button:focus {
-    outline: 3px solid #80bdff;
+.dark {
+    background: #1e1e1e;
+    color: white;
+}
+
+.dark .container {
+    background: #2d2d2d;
+}
+
+.dark table,
+.dark th,
+.dark td {
+    color: white;
+    border-color: #555;
+}
+
+.dark th {
+    background: #3d3d3d;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+    background: #444;
+    color: white;
+    border: 1px solid #666;
 }
 
 @media (max-width: 768px) {
@@ -186,11 +202,5 @@ button:focus {
     .summary,
     .service-header {
         flex-direction: column;
-        gap: 10px;
-    }
-
-    table {
-        display: block;
-        overflow-x: auto;
     }
 }
