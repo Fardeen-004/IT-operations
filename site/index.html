@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Service Status Dashboard V2</title>
+    <title>Service Status Dashboard</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,10 +16,7 @@
             <p>IT Operations · Demo Environment</p>
         </div>
 
-        <div>
-            <button id="themeBtn"> Dark Mode</button>
-            <span class="release">Release v2</span>
-        </div>
+        <span class="release">Release v2</span>
     </header>
 
     <section class="status-banner">
@@ -27,13 +24,12 @@
     </section>
 
     <section class="summary">
-        <div class="card operational">1 Operational</div>
-        <div class="card degraded">1 Degraded</div>
+        <div class="card operational">2 Operational</div>
+        <div class="card degraded">0 Degraded</div>
         <div class="card outage">1 Outage</div>
     </section>
 
     <section class="services">
-
         <div class="service-header">
             <h2>Service Status</h2>
 
@@ -46,15 +42,6 @@
                     <option value="Outage">Outage</option>
                 </select>
             </div>
-        </div>
-
-        <div style="margin-bottom:15px;">
-            <label for="search">Search Services</label>
-            <input
-                type="text"
-                id="search"
-                placeholder="Search service name..."
-            >
         </div>
 
         <table>
@@ -71,17 +58,10 @@
         </table>
 
         <p id="empty-message"></p>
-
     </section>
 
     <section class="incident-section">
-
         <h2>Report an Incident</h2>
-
-        <p>
-            <strong>Total Incidents Reported:</strong>
-            <span id="incident-count">0</span>
-        </p>
 
         <form id="incident-form">
 
@@ -95,27 +75,24 @@
                         Notification Service
                     </option>
                 </select>
+
                 <span class="error" id="service-error"></span>
             </div>
 
             <div>
                 <label for="summary">Incident Summary</label>
-                <textarea
-                    id="summary"
-                    rows="4"
-                    placeholder="Describe the issue">
-                </textarea>
+                <textarea id="summary" rows="4"></textarea>
+
                 <span class="error" id="summary-error"></span>
             </div>
 
             <button type="submit">
-                Submit Incident Report
+                Submit Demo Report
             </button>
 
         </form>
 
         <p id="message"></p>
-
     </section>
 
 </div>
