@@ -1,0 +1,25 @@
+name: Deploy Static Website
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Validate Website Files
+        run: |
+          test -f site/index.html
+          test -f site/styles.css
+          test -f site/app.js
+
+      - name: Deployment Simulation
+        run: |
+          echo "Deploying website..."
+          echo "Website deployment completed successfully."
